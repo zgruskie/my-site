@@ -31,6 +31,7 @@ export const profile = {
   funFacts: [
     "I am a twin and have two younger sisters who are also twins.",
     "I wish i could be a travel agent in another life.",
+    "I have ran a marathon and training for a half iron man in september.",
   ],
 
   /** One decision you're proud of, in a sentence. */
@@ -58,7 +59,7 @@ export const profile = {
    * A short bio for your home page: two or three sentences, written like
    * a person, not a resume. What are you studying? What do you care about?
    */
-  bio: "I'm pursuing an MBA in Business Analytics at the University of Delaware and work on process improvement in loan trading at JPMorgan Chase. I'm using this site to build practical tools for the kinds of decisions teams face every day.",
+  bio: "I'm pursuing an MBA in Business Analytics and AI at the University of Delaware and work on process improvement in loan trading at JPMorgan Chase. I'm using this site to build practical tools for the kinds of decisions teams face every day.",
 
   /**
    * Your GitHub repo URL. The course platform reads this from /api/health to
