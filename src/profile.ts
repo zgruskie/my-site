@@ -19,7 +19,7 @@ export const profile = {
   displayName: "Zachary Gruskiewicz",
 
   /** Your UD email — must match the one you signed into the course with. */
-  email: "zgruskie@udel.edu",
+  email: "zacktg@udel.edu",
 
   /** Where you're from. Shows on your roster card and /about. */
   hometown: "Wilmington, Delaware",
