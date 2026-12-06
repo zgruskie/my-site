@@ -43,12 +43,10 @@ export default async function CausalityPage() {
           ? `Changing ${ctx.xLabel} would change ${ctx.yLabel}`
           : `Changing ${ctx.xLabel} would not change ${ctx.yLabel}`}
       </h1>
-      {/* TODO(yours): one sentence, your words, on what this service does. */}
       <p className="mt-4 max-w-prose text-muted">
-        My auditor reads a dataset and the story behind it, decides which causal structure
-        produced the data, and says whether the pattern is a cause or a coincidence. Every number
-        on this page comes from the same saved answer my API gave.
-      </p>
+  I use the data and the facts about how it was collected to assess whether
+  changing the choice would change the outcome.
+</p>
 
       <section className="mt-10">
         <h2 className="text-2xl font-bold">The latest audit</h2>
@@ -93,14 +91,11 @@ export default async function CausalityPage() {
           x1={String(ctx.x1)}
           yLabel={String(ctx.yLabel)}
         />
-        {/* TODO(yours): one or two sentences a manager could read: what the
-            comparison shows, and why the story about the third variable
-            decides which row to trust (Stations 4.4 and 4.5). */}
-        <p className="mt-3 max-w-prose text-muted">
-          The top row compares the two groups over all the data. The rows below compare them
-          within each level of {String(ctx.zLabel)}. Which row to trust depends on the story about{" "}
-          {String(ctx.zLabel)}, not on which gap is bigger.
-        </p>
+<p className="mt-3 max-w-prose text-muted">
+  The top row shows the overall gap, and the next two show the gap within each
+  level of {String(ctx.zLabel)}. Which comparison answers the question depends
+  on how {String(ctx.zLabel)} relates to the choice and the outcome.
+</p>
       </section>
 
       <section className="mt-10">
@@ -111,13 +106,11 @@ export default async function CausalityPage() {
           alt={`DAG of ${STRUCTURE_NAMES[structure] ?? structure}: X is ${ctx.xLabel}, Z is ${ctx.zLabel}, Y is ${ctx.yLabel}.`}
           className="mt-3 w-full max-w-md rounded-lg border border-line bg-white p-3"
         />
-        {/* TODO(yours): one sentence connecting the picture to the verdict:
-            which arrow (or missing arrow) makes it causal or not. */}
-        <p className="mt-3 max-w-prose text-muted">
-          {answer.causal
-            ? `Changing ${ctx.xLabel} changes ${ctx.yLabel}: an arrow runs from ${ctx.xLabel} to ${ctx.yLabel}, directly or through ${ctx.zLabel}.`
-            : `The gap between the ${ctx.xLabel} groups does not come from an arrow from ${ctx.xLabel} to ${ctx.yLabel}. It comes from ${ctx.zLabel}.`}
-        </p>
+<p className="mt-3 max-w-prose text-muted">
+  {answer.causal
+    ? `The diagram shows a path from ${ctx.xLabel} to ${ctx.yLabel}, either directly or through ${ctx.zLabel}.`
+    : `The arrows show how ${ctx.zLabel} can create a gap between the groups even when changing ${ctx.xLabel} has no effect on ${ctx.yLabel}.`}
+</p>
       </section>
     </main>
   );

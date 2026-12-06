@@ -49,7 +49,16 @@ function classifyStructure(
   naive: number,
   stratified: number
 ): Structure | null {
-  return null;
+  if (facts.zTiming === "before-x" && facts.zInfluencesX) {
+    return "fork";
+  }
+  
+  const naiveVisible = Math.abs(naive) >= VISIBLE;
+  const stratifiedVisible = Math.abs(stratified) >= VISIBLE;
+  
+  if (naiveVisible && !stratifiedVisible) return "pipe";
+  if (!naiveVisible && stratifiedVisible) return "collider";
+  return "direct";
 }
 
 export async function POST(req: Request) {
